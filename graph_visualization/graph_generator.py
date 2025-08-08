@@ -1,12 +1,11 @@
-from os.path import join, splitext
-from os import listdir
-from dir_create import make_new_dir
+import os
+import directory
 
 
 def write_to(writer, graphs_path, file):
     printed = 'digraph {\n'
 
-    with open(join(graphs_path, file), 'r') as reader:
+    with open(os.path.join(graphs_path, file), 'r') as reader:
         nnodes = int(reader.readline().strip())
         vertices = [chr(0x41 + i) for i in range(nnodes)]
 
@@ -24,17 +23,19 @@ def write_to(writer, graphs_path, file):
     writer.write(printed)
 
 
-def main():
-    graphs_path = join('a_star_vs_dls', 'graphs')
-    files = listdir(graphs_path)
+def generate_graphs():
+    graphs_path = os.path.join('search_algorithms', 'graphs')
+    files = os.listdir(graphs_path)
 
-    dots_path = join('graphs_for_avd', 'dots')
-    make_new_dir(dots_path)
+    dots_path = os.path.join('graph_visualization', 'dots')
+    directory.make_new_dir(dots_path)
 
     for file in files:
-        with open(join(dots_path, splitext(file)[0] + '.dot'), 'w') as writer:
+        with open(
+            os.path.join(
+                dots_path,
+                os.path.splitext(file)[0] + '.dot'
+            ),
+                'w'
+        ) as writer:
             write_to(writer, graphs_path, file)
-
-
-if __name__ == '__main__':
-    main()

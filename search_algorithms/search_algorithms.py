@@ -1,10 +1,9 @@
-from sys import setrecursionlimit
+import sys
+
+sys.setrecursionlimit(int(1e8))
 
 
-setrecursionlimit(int(1e8))
-
-
-class AStarVsDLS:
+class SearchAlgorithms:
     def __init__(self, adjacency_list, heuristics):
         self.adjacency_list = adjacency_list
         self.heuristics = heuristics

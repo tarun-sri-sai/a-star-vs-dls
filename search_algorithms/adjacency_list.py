@@ -1,4 +1,4 @@
-from random import randint
+import random
 
 
 def generate_random_adjacency_list(vertices):
@@ -7,14 +7,14 @@ def generate_random_adjacency_list(vertices):
     for vertex in vertices:
         adjacency_list[vertex] = {}
 
-        for _ in range(randint(0, n_vertices - 1)):
-            curr_vertex = vertices[randint(0, n_vertices - 1)]
+        for _ in range(random.randint(0, n_vertices - 1)):
+            curr_vertex = vertices[random.randint(0, n_vertices - 1)]
 
             while (curr_vertex == vertex
                    or curr_vertex in adjacency_list[vertex]):
 
-                curr_vertex = vertices[randint(0, n_vertices - 1)]
+                curr_vertex = vertices[random.randint(0, n_vertices - 1)]
 
-            adjacency_list[vertex][curr_vertex] = randint(1, 99)
+            adjacency_list[vertex][curr_vertex] = random.randint(1, 99)
 
     return adjacency_list

@@ -1,9 +1,8 @@
-from os import listdir
-from os.path import join, splitext, exists
+import os
 
 
 def get_path(file):
-    if exists(file):
+    if os.path.exists(file):
         with open(file, 'r') as f:
             graph_path = f.read().strip()
 
@@ -34,23 +33,29 @@ def write_dot(path_set, read_file, dot_file):
                 writer.write('\t' + line[0:-1] + ', color="red"]' + '\n')
 
 
-def main():
-    dir_path = join('graphs_for_avd', 'dots')
-    files = listdir(dir_path)
+def color_graphs():
+    dir_path = os.path.join('graph_visualization', 'dots')
+    files = os.listdir(dir_path)
     for file in files:
-        paths_dir = join('a_star_vs_dls', 'paths')
-        file_1 = join(paths_dir, f'{splitext(file)[0]}_1.txt')
+        paths_dir = os.path.join('search_algorithms', 'paths')
+        file_1 = os.path.join(
+            paths_dir,
+            f'{os.path.splitext(file)[0]}_1.txt'
+        )
 
         path_set = get_path(file_1)
-        c1_dot_file = join(dir_path, splitext(file)[0] + '_c1.dot')
-        write_dot(path_set, join(dir_path, file), c1_dot_file)
+        c1_dot_file = os.path.join(
+            dir_path,
+            os.path.splitext(file)[0] + '_c1.dot'
+        )
+        write_dot(path_set, os.path.join(dir_path, file), c1_dot_file)
 
-        file_2 = join(paths_dir, f'{splitext(file)[0]}_2.txt')
+        file_2 = os.path.join(
+            paths_dir,
+            f'{os.path.splitext(file)[0]}_2.txt'
+        )
 
         path_set = get_path(file_2)
-        c2_dot_file = join(dir_path, splitext(file)[0] + '_c2.dot')
-        write_dot(path_set, join(dir_path, file), c2_dot_file)
-
-
-if __name__ == '__main__':
-    main()
+        c2_dot_file = os.path.join(
+            dir_path, os.path.splitext(file)[0] + '_c2.dot')
+        write_dot(path_set, os.path.join(dir_path, file), c2_dot_file)

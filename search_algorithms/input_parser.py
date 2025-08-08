@@ -1,5 +1,4 @@
-from sys import stdin
-
+import sys
 
 INF = int(1e9)
 
@@ -19,7 +18,7 @@ class InputParser:
 
     def read_custom_adjacency_list(self):
         for vertex in self.vertices:
-            if self.file_in == stdin:
+            if self.file_in == sys.stdin:
                 print(f'For {vertex}: ', end='')
 
             line = self.file_in.readline().strip()
